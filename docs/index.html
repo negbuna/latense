@@ -61,7 +61,7 @@
           Claims that activation steering causes or prevents &ldquo;latent collapse&rdquo; are routinely supported by n-gram repetition rates. We show that this metric is governed by output length rather than by the intervention. We reach this through a controlled study of <strong>LaTense</strong> (<strong>Lat</strong>ent S<strong>ense</strong>), a dynamic steering framework that modulates intervention strength from the local geometric alignment between the hidden state and a reasoning vector.
         </p>
         <p>
-          By applying a cosine penalty $1 - \cos(h, v)$ and norm-proportional scaling $\frac{\|h\|}{\|v\|}$, LaTense is intended to act as a restorative force on inference trajectories. In practice the cosine gate is inert &mdash; measured alignment stays near 0.03, so a norm-scaling-only ablation reproduces the method's one significant gain exactly. We evaluate it on <strong>Llama 3.1 8B Instruct</strong>, <strong>Gemma 2 9B IT</strong> and <strong>Qwen-2.5-7B-Instruct</strong> across StrategyQA, MATH-500 and TriviaQA. What the gains depend on is the model and the task, far more than the method. The one clear win is strategic reasoning on Gemma 2 9B IT, where LaTense reaches <strong>74.20%</strong> on StrategyQA, <strong>+8.6 points over static CAA</strong> ($p &lt; 0.0001$, paired bootstrap), at a single-pass cost of 122.7 generated tokens per problem. On the remaining model-task pairs LaTense performs at or below its baselines.
+          By applying a cosine penalty $1 - \cos(h, v)$ and norm-proportional scaling $\frac{\|h\|}{\|v\|}$, LaTense is intended to act as a restorative force on inference trajectories. In practice the cosine gate is inert &mdash; measured alignment stays near 0.03, so a norm-scaling-only ablation reproduces the method's one significant gain exactly. We evaluate it on <strong>Llama 3.1 8B Instruct</strong>, <strong>Gemma 2 9B IT</strong> and <strong>Qwen-2.5-7B-Instruct</strong> across StrategyQA, MATH-500 and TriviaQA. What the gains depend on is the model and the task, far more than the method. The one clear win is strategic reasoning on Gemma 2 9B IT, where LaTense reaches <strong>74.20%</strong> on StrategyQA, <strong>+8.6 points over static CAA at the model's final layer</strong> ($p &lt; 0.0001$, paired bootstrap) and +6.4 over static steering at LaTense's own layer, at a single-pass cost of 122.7 generated tokens per problem. On the remaining model-task pairs LaTense performs at or below its baselines.
         </p>
       </div>
 
@@ -159,7 +159,7 @@
       </div>
 
       <p class="section-p">
-        <strong>Where 88&deg; comes from.</strong> Over 19,268 generations the measured cosine between $h$ and $v$ sits near
+        <strong>Where 88&deg; comes from</strong> Over 19,268 generations the measured cosine between $h$ and $v$ sits near
         <strong>0.03</strong>, and $\arccos(0.03) \approx 88.3^\circ$: real hidden states run almost perpendicular to the vector
         being added. That is ordinary behaviour in high dimensions, where any fixed direction is close to orthogonal to nearly
         everything. So $(1 - \cos\theta)$ holds around 0.97 for the whole of generation, the gate acts as a constant multiplier,
@@ -215,7 +215,7 @@
       </p>
 
       <p class="section-p">
-        <strong>A note on the cosine term.</strong> The measured alignment is small in every logged run, $\cos(h, v)$ between
+        <strong>A note on the cosine term</strong> The measured alignment is small in every logged run, $\cos(h, v)$ between
         $0.02$ and $0.07$, which is the same observation as the $88^\circ$ above. The consequence worth recording is how exact it
         turns out to be: the norm-scaling-only ablation matches full LaTense example-for-example on Gemma 2 9B IT StrategyQA, all
         371 of 500 correct.
@@ -255,7 +255,7 @@
               <td rowspan="3"><strong>Llama 3.1 8B Instruct</strong></td>
               <td>StrategyQA</td>
               <td>72.40%<sup>a</sup></td>
-              <td>72.40%</td>
+              <td>72.00%</td>
               <td class="highlight-row">71.20%</td>
             </tr>
             <tr>
@@ -274,7 +274,7 @@
               <td rowspan="3"><strong>Gemma 2 9B IT</strong></td>
               <td>StrategyQA</td>
               <td>66.00%</td>
-              <td>67.80%</td>
+              <td>65.60%</td>
               <td class="highlight-row"><strong>74.20%</strong><sup>c</sup></td>
             </tr>
             <tr>
@@ -293,13 +293,13 @@
               <td rowspan="3"><strong>Qwen-2.5-7B-Instruct</strong></td>
               <td>StrategyQA</td>
               <td>67.40%</td>
-              <td>67.40%</td>
+              <td>67.20%</td>
               <td class="highlight-row">66.00%</td>
             </tr>
             <tr>
               <td>MATH-500<sup>d</sup></td>
               <td>72.00%</td>
-              <td>70.50%</td>
+              <td>73.50%</td>
               <td class="highlight-row">66.50%</td>
             </tr>
             <tr>
@@ -318,8 +318,10 @@
         <sup>b</sup> TriviaQA was originally reported from temperature-0.7 samples compared against greedy baselines. It has been
         re-run greedily, so every column now shares a decoding scheme; under that matched comparison none of the three TriviaQA
         differences is statistically significant (p = 0.75, 0.07, 0.05).
-        <sup>c</sup> +8.6 points over static CAA at the same layer configuration, $p &lt; 0.0001$ (paired bootstrap, $B=10{,}000$,
-        two-sided). This is the only model-task pair where LaTense significantly beats its steering baseline. It is significantly
+        <sup>c</sup> The Static CAA column applies the intervention at the model's final layer, matching the main table of the
+        paper. Against it the gain is +8.6 points, $p &lt; 0.0001$ (paired bootstrap, $B=10{,}000$, two-sided). Static steering at
+        LaTense's own intervention layer (20) is the stronger baseline, scoring 67.80%, so the gain over that configuration is
+        +6.4 points. This is the only model-task pair where LaTense significantly beats its steering baseline. It is significantly
         <em>worse</em> on two: Gemma MATH-500 against static CAA (p = 0.0085) and Qwen MATH-500 against unsteered greedy decoding
         (p = 0.0435). Everywhere else the differences are not statistically significant. Under Holm&ndash;Bonferroni correction across
         the six comparisons against static CAA, the Gemma StrategyQA gain remains significant (adjusted threshold 0.0083), as does
@@ -328,10 +330,11 @@
         <sup>d</sup> The originally reported Qwen MATH-500 result (74.44%) used layer index 28, which does not exist in a 28-layer
         model, so no steering was applied and the run was identical to greedy decoding. Re-run at layer 20, LaTense scores 66.50%,
         which is 5.50 points <em>below</em> unsteered greedy decoding (p = 0.0435), rather than the +2.11 previously claimed.
+        Static steering at that same layer scores 70.50%.
       </p>
 
       <p class="section-p">
-        <strong>Repetition, measured.</strong> The replacement for the withdrawn 0.00% is a more interesting number than the claim
+        <strong>Repetition, measured</strong> The replacement for the withdrawn 0.00% is a more interesting number than the claim
         was. Running unsteered greedy decoding over the same MATH-500 problems gives <strong>35.82%</strong> (Llama) and
         <strong>23.95%</strong> (Gemma) 3-gram repetition, against 35.92% and 23.97% under static steering: the intervention moves the
         rate by +0.10 and +0.02 points, and Qwen behaves the same way (39.13% steered vs 38.07% unsteered). Across
@@ -342,7 +345,7 @@
       </p>
 
       <p class="section-p">
-        <strong>What the metric is actually detecting.</strong> Shuffling the words within each generation — holding length and
+        <strong>What the metric is actually detecting</strong> Shuffling the words within each generation — holding length and
         vocabulary fixed, destroying only word order — collapses repetition from <strong>5.93% to 0.20%</strong> across 3,636
         generations. Long sequences are not simply colliding by chance, then. What the metric catches is real recurrence of surface
         form: the restated "divide, multiply, subtract, bring down" scaffolding of a long derivation. So it conflates
@@ -353,7 +356,7 @@
       </p>
 
       <p class="section-p">
-        <strong>Two obvious objections, both checked.</strong> The trigram choice is not doing the work: recomputed for
+        <strong>Two obvious objections, both checked</strong> The trigram choice is not doing the work: recomputed for
         $n \in \{2,3,4,5\}$, the rank correlation with length holds at every order (&rho; = 0.804, 0.769, 0.742, 0.693) and the
         excess over the shuffled control stays between +8.32 and +2.79 points. Neither is this a scale effect. Across six models
         spanning an 18&times; parameter range, mean output length predicts mean repetition (<em>r</em> = +0.967) and parameter count

@@ -6,7 +6,7 @@
 
 **LaTense** (**Lat**ent S**ense**) is a training-free activation steering framework that dynamically modulates intervention strength during inference based on the local geometric alignment between the model hidden state and a reasoning vector. 
 
-By applying a cosine penalty $(1 - \cos(h, v))$ and norm-proportional scaling $\frac{\|h\|}{\|v\|}$, LaTense modulates how hard the intervention pushes at each token. Its clearest empirical result is on strategic reasoning with Gemma 2 9B IT, where it reaches **74.20%** on StrategyQA, **+8.6 points over static CAA** ($p < 0.0001$, paired bootstrap), at a single-pass cost of 122.7 generated tokens per problem.
+By applying a cosine penalty $(1 - \cos(h, v))$ and norm-proportional scaling $\frac{\|h\|}{\|v\|}$, LaTense modulates how hard the intervention pushes at each token. Its clearest empirical result is on strategic reasoning with Gemma 2 9B IT, where it reaches **74.20%** on StrategyQA, **+8.6 points over static CAA at the model's final layer** ($p < 0.0001$, paired bootstrap) and +6.4 over static steering at LaTense's own layer (67.80%), at a single-pass cost of 122.7 generated tokens per problem.
 
 > **Correction notice (v2, September 2026).** An audit of the raw run logs found errors in the first release. The claims of a
 > 0.00% repetition rate and of 38.07% static-steering collapse on Qwen-2.5-7B have been **withdrawn**: repetition was never logged
