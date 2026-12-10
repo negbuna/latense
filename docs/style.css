@@ -322,14 +322,22 @@ a:hover {
   margin-bottom: 0.25rem;
 }
 
+/* Live readouts stay in the page's sans. Tabular figures are kept because
+   these update on every slider frame and proportional digits make the panel
+   shift as the values change; the face itself is unchanged. */
 .metric-value {
-  font-family: var(--font-mono);
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
   color: var(--heading-color);
+}
+
+.readout {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  font-weight: 500;
 }
 
 /* Academic Tables (Booktabs Style) */

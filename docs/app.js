@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const arcTextY = originY - 48 * scale * Math.sin(midAngle);
 
       ctx.fillStyle = '#ea580c';
-      ctx.font = '400 12px "Geist Mono", ui-monospace, monospace';
+      ctx.font = '500 12px Geist, system-ui, sans-serif';
       ctx.fillText(`θ = ${angleDeg}°`, arcTextX, arcTextY);
     }
   }
