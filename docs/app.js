@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Draw Vector V (Purple - Steering Direction)
     drawArrow(originX, originY, vx, vy, '#7c3aed');
     ctx.fillStyle = '#7c3aed';
-    ctx.font = '600 13px Inter, sans-serif';
+    ctx.font = '500 13px Geist, system-ui, sans-serif';
     ctx.fillText('v (Vector)', vx - 10, vy + 22);
 
     // 2. Draw Vector H (Blue - Original Hidden State)
@@ -126,13 +126,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const outerX = -22 * Math.sin(angleRad);
     const outerY = -22 * Math.cos(angleRad);
     ctx.fillStyle = '#2563eb';
-    ctx.font = '600 13px Inter, sans-serif';
+    ctx.font = '500 13px Geist, system-ui, sans-serif';
     ctx.fillText('h (Hidden)', midHx + outerX - 58, midHy + outerY - 4);
 
     // 3. Draw Correction Δh (Green - Parallel to v)
     drawArrow(hx, hy, dhx, dhy, '#16a34a');
     ctx.fillStyle = '#16a34a';
-    ctx.font = '600 13px Inter, sans-serif';
+    ctx.font = '500 13px Geist, system-ui, sans-serif';
     ctx.fillText('Δh', hx + Math.max(6, dhLen / 2 - 8), hy - 12);
 
     // 4. Draw Resultant Vector h' = h + Δh (Dashed Teal Arrow)
@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
       drawArrow(originX, originY, dhx, dhy, '#0d9488', true);
       // Place label h' on the LOWER-RIGHT side of the dashed tip
       ctx.fillStyle = '#0d9488';
-      ctx.font = '600 13px Inter, sans-serif';
+      ctx.font = '500 13px Geist, system-ui, sans-serif';
       ctx.fillText("h' = h + Δh", dhx + 10, dhy + 16);
     }
 
@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const arcTextY = originY - 48 * scale * Math.sin(midAngle);
 
       ctx.fillStyle = '#ea580c';
-      ctx.font = '500 12px Inter';
+      ctx.font = '400 12px "Geist Mono", ui-monospace, monospace';
       ctx.fillText(`θ = ${angleDeg}°`, arcTextX, arcTextY);
     }
   }
@@ -166,4 +166,10 @@ document.addEventListener('DOMContentLoaded', () => {
   alphaSlider.addEventListener('input', updateVisualizer);
 
   updateVisualizer();
+
+  // Canvas text is rasterized at draw time, so a first paint that beats the
+  // webfont bakes the fallback face into the bitmap. Redraw once Geist is in.
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateVisualizer);
+  }
 });

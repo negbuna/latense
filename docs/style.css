@@ -17,8 +17,13 @@
   --border-color: #e5e7eb;
   --border-subtle: #f1f5f9;
   --code-bg: #0f172a;
-  --font-main: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: "Fira Code", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-main: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  /* One treatment for every small uppercase label: mono, light weight, open
+     tracking. Used by metric labels, pill buttons and notice labels so they
+     read as one family of annotations rather than three unrelated styles. */
+  --label-size: 0.6875rem;
+  --label-tracking: 0.06em;
 }
 
 * {
@@ -35,9 +40,11 @@ body {
   font-family: var(--font-main);
   background-color: var(--bg-page);
   color: var(--text-color);
-  line-height: 1.65;
+  line-height: 1.7;
   font-size: 16px;
+  font-feature-settings: "cv11";
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 a {
@@ -66,12 +73,13 @@ a:hover {
 }
 
 .paper-title {
-  font-size: 2.15rem;
+  font-size: 2.3rem;
   font-weight: 400;
   color: var(--heading-color);
-  line-height: 1.35;
+  line-height: 1.18;
   margin-bottom: 1.75rem;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
 }
 
 .author-list {
@@ -130,10 +138,11 @@ a:hover {
   border: 1px solid rgba(0, 0, 0, 0.1);
   padding: 0.5rem 1rem;
   border-radius: var(--radius-md);
-  font-weight: 500;
-  font-size: 0.73rem;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: var(--label-size);
   text-transform: uppercase;
-  letter-spacing: 0.075em;
+  letter-spacing: var(--label-tracking);
   transition: all 0.15s ease;
   text-decoration: none !important;
 }
@@ -172,12 +181,16 @@ a:hover {
   margin-bottom: 3.5rem;
 }
 
+/* Section headings carry weight through size and tight tracking, not bold.
+   At 700 in a geometric face they read as marketing; at 500 they read as type. */
 .section-title {
-  font-size: 1.55rem;
-  font-weight: 700;
+  font-size: 1.7rem;
+  font-weight: 500;
   color: var(--heading-color);
   margin-bottom: 1.25rem;
-  letter-spacing: -0.005em;
+  line-height: 1.2;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
 }
 
 .section-p {
@@ -202,8 +215,9 @@ a:hover {
 }
 
 .feature-card h4 {
-  font-size: 0.98rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
   color: var(--heading-color);
   margin-bottom: 0.4rem;
 }
@@ -227,15 +241,18 @@ a:hover {
 .visualizer-header {
   background-color: #0f172a;
   color: #ffffff;
-  padding: 1rem 1.5rem;
+  padding: 0.7rem 1.5rem;
   display: flex;
   align-items: center;
 }
 
 .visualizer-header h4 {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  font-weight: 400;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: #cbd5e1;
 }
 
 .visualizer-body {
@@ -278,7 +295,7 @@ a:hover {
 .control-group label {
   display: flex;
   justify-content: space-between;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 0.9rem;
   color: var(--heading-color);
   margin-bottom: 0.35rem;
@@ -305,20 +322,23 @@ a:hover {
 }
 
 .metric-label {
-  font-family: var(--font-main);
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  font-weight: 400;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--label-tracking);
   white-space: nowrap;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.35rem;
 }
 
 .metric-value {
-  font-family: var(--font-main);
+  font-family: var(--font-mono);
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  letter-spacing: -0.01em;
   color: var(--heading-color);
 }
 
@@ -336,6 +356,8 @@ table.academic-table {
   border-collapse: collapse;
   font-size: 0.95rem;
   text-align: left;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
 }
 
 table.academic-table th,
@@ -349,8 +371,9 @@ table.academic-table thead tr {
 }
 
 table.academic-table th {
-  font-weight: 700;
+  font-weight: 500;
   color: #0f172a;
+  letter-spacing: -0.008em;
 }
 
 table.academic-table tbody tr {
@@ -469,9 +492,10 @@ footer {
 .notice-label {
   display: block;
   margin-bottom: 0.3rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  font-weight: 400;
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
   color: #9ca3af;
 }

@@ -28,7 +28,7 @@
   <!-- Fonts & MathJax -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
   
   <script>
     window.MathJax = {
@@ -41,7 +41,7 @@
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 
-  <link rel="stylesheet" href="style.css?v=2008">
+  <link rel="stylesheet" href="style.css?v=2010">
 </head>
 <body>
 
@@ -159,7 +159,7 @@
       </div>
 
       <p class="section-p">
-        <strong>Where 88&deg; comes from</strong> Over 19,268 generations the measured cosine between $h$ and $v$ sits near
+        <strong>Where 88&deg; comes from:</strong> Over 19,268 generations the measured cosine between $h$ and $v$ sits near
         <strong>0.03</strong>, and $\arccos(0.03) \approx 88.3^\circ$: real hidden states run almost perpendicular to the vector
         being added. That is ordinary behaviour in high dimensions, where any fixed direction is close to orthogonal to nearly
         everything. So $(1 - \cos\theta)$ holds around 0.97 for the whole of generation, the gate acts as a constant multiplier,
@@ -215,7 +215,7 @@
       </p>
 
       <p class="section-p">
-        <strong>A note on the cosine term</strong> The measured alignment is small in every logged run, $\cos(h, v)$ between
+        <strong>A note on the cosine term:</strong> The measured alignment is small in every logged run, $\cos(h, v)$ between
         $0.02$ and $0.07$, which is the same observation as the $88^\circ$ above. The consequence worth recording is how exact it
         turns out to be: the norm-scaling-only ablation matches full LaTense example-for-example on Gemma 2 9B IT StrategyQA, all
         371 of 500 correct.
@@ -334,7 +334,7 @@
       </p>
 
       <p class="section-p">
-        <strong>Repetition, measured</strong> The replacement for the withdrawn 0.00% is a more interesting number than the claim
+        <strong>Repetition, measured:</strong> The replacement for the withdrawn 0.00% is a more interesting number than the claim
         was. Running unsteered greedy decoding over the same MATH-500 problems gives <strong>35.82%</strong> (Llama) and
         <strong>23.95%</strong> (Gemma) 3-gram repetition, against 35.92% and 23.97% under static steering: the intervention moves the
         rate by +0.10 and +0.02 points, and Qwen behaves the same way (39.13% steered vs 38.07% unsteered). Across
@@ -345,7 +345,7 @@
       </p>
 
       <p class="section-p">
-        <strong>What the metric is actually detecting</strong> Shuffling the words within each generation — holding length and
+        <strong>What the metric is actually detecting:</strong> Shuffling the words within each generation — holding length and
         vocabulary fixed, destroying only word order — collapses repetition from <strong>5.93% to 0.20%</strong> across 3,636
         generations. Long sequences are not simply colliding by chance, then. What the metric catches is real recurrence of surface
         form: the restated "divide, multiply, subtract, bring down" scaffolding of a long derivation. So it conflates
@@ -356,7 +356,7 @@
       </p>
 
       <p class="section-p">
-        <strong>Two obvious objections, both checked</strong> The trigram choice is not doing the work: recomputed for
+        <strong>Two obvious objections, both checked:</strong> The trigram choice is not doing the work: recomputed for
         $n \in \{2,3,4,5\}$, the rank correlation with length holds at every order (&rho; = 0.804, 0.769, 0.742, 0.693) and the
         excess over the shuffled control stays between +8.32 and +2.79 points. Neither is this a scale effect. Across six models
         spanning an 18&times; parameter range, mean output length predicts mean repetition (<em>r</em> = +0.967) and parameter count
