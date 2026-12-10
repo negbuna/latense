@@ -19,11 +19,6 @@
   --code-bg: #0f172a;
   --font-main: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
-  /* One treatment for every small uppercase label: mono, light weight, open
-     tracking. Used by metric labels, pill buttons and notice labels so they
-     read as one family of annotations rather than three unrelated styles. */
-  --label-size: 0.6875rem;
-  --label-tracking: 0.06em;
 }
 
 * {
@@ -138,11 +133,10 @@ a:hover {
   border: 1px solid rgba(0, 0, 0, 0.1);
   padding: 0.5rem 1rem;
   border-radius: var(--radius-md);
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-size: var(--label-size);
+  font-weight: 500;
+  font-size: 0.73rem;
   text-transform: uppercase;
-  letter-spacing: var(--label-tracking);
+  letter-spacing: 0.075em;
   transition: all 0.15s ease;
   text-decoration: none !important;
 }
@@ -241,18 +235,16 @@ a:hover {
 .visualizer-header {
   background-color: #0f172a;
   color: #ffffff;
-  padding: 0.7rem 1.5rem;
+  padding: 0.75rem 1.5rem;
   display: flex;
   align-items: center;
 }
 
 .visualizer-header h4 {
-  font-family: var(--font-mono);
-  font-size: var(--label-size);
-  font-weight: 400;
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  color: #cbd5e1;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.008em;
+  color: #e2e8f0;
 }
 
 .visualizer-body {
@@ -322,14 +314,12 @@ a:hover {
 }
 
 .metric-label {
-  font-family: var(--font-mono);
-  font-size: var(--label-size);
-  font-weight: 400;
+  font-size: 0.8rem;
+  font-weight: 500;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: var(--label-tracking);
+  letter-spacing: -0.006em;
   white-space: nowrap;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.25rem;
 }
 
 .metric-value {
@@ -492,10 +482,9 @@ footer {
 .notice-label {
   display: block;
   margin-bottom: 0.3rem;
-  font-family: var(--font-mono);
-  font-size: var(--label-size);
-  font-weight: 400;
-  letter-spacing: var(--label-tracking);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #9ca3af;
 }
