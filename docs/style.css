@@ -233,7 +233,7 @@ a:hover {
 }
 
 .visualizer-header {
-  background-color: #0f172a;
+  background-color: #333333;
   color: #ffffff;
   padding: 0.75rem 1.5rem;
   display: flex;
@@ -244,15 +244,15 @@ a:hover {
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: -0.008em;
-  color: #e2e8f0;
+  color: #f2f2f2;
 }
 
 .visualizer-body {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.3fr 1fr;
   gap: 1.5rem;
   padding: 1.5rem;
-  background-color: #fafafa;
+  background-color: #fcfcfc;
 }
 
 @media (max-width: 768px) {
@@ -265,16 +265,14 @@ a:hover {
   background: #ffffff;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 0.75rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  padding: 0.5rem;
+  display: block;
 }
 
+/* Sized in script: the backing store is set at device resolution so the
+   canvas labels are type, not a scaled bitmap. */
 #vector-canvas {
   width: 100%;
-  max-width: 420px;
-  height: auto;
   display: block;
 }
 
@@ -406,18 +404,37 @@ table.academic-table tbody tr.highlight-row {
   font-weight: 600;
 }
 
-/* Table footnotes. Each marker opens its own line so a reader can find note c
-   without scanning a paragraph for a superscript; no indent or gap between
-   them, since they are one block of apparatus rather than separate thoughts. */
+/* Table footnotes. Each note hangs off its own marker in a gutter and is set
+   off from the next, so the block scans as four findable notes rather than
+   one undifferentiated slab of small print. The markers sit in the heading
+   colour so they stay findable from the superscripts up in the table. */
 .table-notes {
-  margin: 1rem 0;
+  margin: 1.5rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-color);
 }
 
 .table-notes p {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--text-color);
+  position: relative;
+  margin: 0 0 0.9rem;
+  padding-left: 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 70ch;
+}
+
+.table-notes p:last-child {
+  margin-bottom: 0;
+}
+
+.table-notes p > sup:first-child {
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--heading-color);
 }
 
 /* Figures & Captions */
