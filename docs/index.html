@@ -315,10 +315,21 @@
         </table>
       </div>
 
+      <p class="section-p">
+        <strong>Significance:</strong> Of the nine model-task pairs, one shows a significant gain. On Gemma 2 9B IT StrategyQA,
+        LaTense beats static CAA by <strong>+8.6 points</strong> ($p &lt; 0.0001$, paired bootstrap, $B=10{,}000$, two-sided); measured against
+        the stronger baseline &mdash; static steering at LaTense's own intervention layer 20, which scores 67.80% &mdash; the margin is
+        +6.4 points. This is the only pair where LaTense significantly beats its steering baseline. It is significantly
+        <em>worse</em> on two: Gemma MATH-500 against static CAA (p = 0.0085) and Qwen MATH-500 against unsteered greedy decoding
+        (p = 0.0435). The remaining six differences are not statistically significant. Under Holm&ndash;Bonferroni correction across the
+        six comparisons against static CAA, both the Gemma StrategyQA gain (adjusted threshold 0.0083) and the Gemma MATH-500
+        loss (0.0100) remain significant; treating all nine pairs as one family leaves only the StrategyQA gain.
+      </p>
+
       <div class="table-notes">
         <p><sup>a</sup> The Llama StrategyQA greedy run is the one baseline still missing from the recovered logs (a partial 486-problem run scores 72.22%); every other figure in this table is confirmed against complete runs.</p>
         <p><sup>b</sup> TriviaQA was originally reported from temperature-0.7 samples compared against greedy baselines. It has been re-run greedily, so every column now shares a decoding scheme; under that matched comparison none of the three TriviaQA differences is statistically significant (p = 0.75, 0.07, 0.05).</p>
-        <p><sup>c</sup> The Static CAA column applies the intervention at the model's final layer, matching the main table of the paper. Against it the gain is +8.6 points, $p &lt; 0.0001$ (paired bootstrap, $B=10{,}000$, two-sided). Static steering at LaTense's own intervention layer (20) is the stronger baseline, scoring 67.80%, so the gain over that configuration is +6.4 points. This is the only model-task pair where LaTense significantly beats its steering baseline. It is significantly <em>worse</em> on two: Gemma MATH-500 against static CAA (p = 0.0085) and Qwen MATH-500 against unsteered greedy decoding (p = 0.0435). Everywhere else the differences are not statistically significant. Under Holm&ndash;Bonferroni correction across the six comparisons against static CAA, the Gemma StrategyQA gain remains significant (adjusted threshold 0.0083), as does the Gemma MATH-500 loss (threshold 0.0100); treating all nine model-task pairs as one family leaves only the Gemma StrategyQA result significant.</p>
+        <p><sup>c</sup> The Static CAA column applies the intervention at the model's final layer, matching the main table of the paper. Which differences are significant is set out above.</p>
         <p><sup>d</sup> The originally reported Qwen MATH-500 result (74.44%) used layer index 28, which does not exist in a 28-layer model, so no steering was applied and the run was identical to greedy decoding. Re-run at layer 20, LaTense scores 66.50%, which is 5.50 points <em>below</em> unsteered greedy decoding (p = 0.0435), rather than the +2.11 previously claimed. Static steering at that same layer scores 70.50%.</p>
       </div>
 
